@@ -1,0 +1,33 @@
+﻿<UserControl
+	x:Class="Wazhechin.Desktop.Views.BaseView.DashboardDataGrid"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:dd="clr-namespace:Wazhechin.Desktop.DesignData"
+	xmlns:baseView="clr-namespace:Wazhechin.Desktop.Views.BaseView"
+	x:Name="RootDashboardDataGrid"
+	d:Background="White"
+	d:DesignHeight="800"
+	d:DesignWidth="1200"
+	d:DataContext="{d:DesignInstance Type=dd:BookCategoryDesignData,
+                                 IsDesignTimeCreatable=True}"
+	d:FlowDirection="RightToLeft"
+	FontFamily="Pinar"
+	mc:Ignorable="d">
+	<Border>
+		<Grid>
+			<!--  Members List  -->
+			<Border
+				Margin="10,10,10,10"
+				BorderThickness="0"
+				CornerRadius="10">
+				<DataGrid 
+					x:Name="DashboardDataGridElement"
+					ItemsSource="{Binding ElementName=RootDashboardDataGrid,Path=ItemsSource}"
+					Style="{DynamicResource EntityDataGridStyle}"
+					/>
+			</Border>
+		</Grid>
+	</Border>
+</UserControl>

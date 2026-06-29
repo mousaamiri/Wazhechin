@@ -1,0 +1,52 @@
+﻿<ResourceDictionary
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls">
+
+	<Style
+		x:Key="SearchTextBoxStyle"
+		BasedOn="{StaticResource MahApps.Styles.TextBox.Search}"
+		TargetType="{x:Type TextBox}">
+		<Setter Property="MaxWidth" Value="600" />
+		<Setter Property="MinWidth" Value="200" />
+		<Setter Property="HorizontalAlignment" Value="Right" />
+		<Setter Property="VerticalContentAlignment" Value="Center" />
+		<Setter Property="VerticalAlignment" Value="Center" />
+		<Setter Property="FontFamily" Value="Pinar" />
+		<Setter Property="FontSize" Value="15" />
+		<Setter Property="mah:ControlsHelper.CornerRadius" Value="8" />
+		<Setter Property="mah:TextBoxHelper.UseFloatingWatermark" Value="True" />
+		<Setter Property="mah:TextBoxHelper.Watermark" Value="جستجو..." />
+		<Setter Property="Margin" Value="20,20,20,0" />
+		<Style.Triggers>
+			<Trigger Property="mah:TextBoxHelper.HasText" Value="True">
+				<Setter Property="Background" Value="Azure" />
+				<Setter Property="mah:TextBoxHelper.ButtonContent" Value="x" />
+				<Setter Property="mah:TextBoxHelper.ButtonContentTemplate" Value="{x:Null}" />
+				<Setter Property="mah:TextBoxHelper.ClearTextButton" Value="True" />
+			</Trigger>
+		</Style.Triggers>
+	</Style>
+	<Style
+		x:Key="ListSearchTextBox"
+		BasedOn="{StaticResource MahApps.Styles.TextBox.Search}"
+		TargetType="TextBox">
+		<Setter Property="HorizontalAlignment" Value="Right" />
+		<Setter Property="VerticalContentAlignment" Value="Center" />
+		<Setter Property="VerticalAlignment" Value="Center" />
+		<Setter Property="FontFamily" Value="Pinar" />
+		<Setter Property="FontSize" Value="15" />
+		<Setter Property="mah:ControlsHelper.CornerRadius" Value="8" />
+		<Setter Property="mah:TextBoxHelper.UseFloatingWatermark" Value="True" />
+		<Setter Property="mah:TextBoxHelper.Watermark" Value="جستجو..." />
+		<Setter Property="Margin" Value="20,20,20,0" />
+		<Style.Triggers>
+			<Trigger Property="mah:TextBoxHelper.HasText" Value="True">
+				<Setter Property="Background" Value="Azure" />
+				<Setter Property="mah:TextBoxHelper.ButtonContent" Value="x" />
+				<Setter Property="mah:TextBoxHelper.ButtonContentTemplate" Value="{x:Null}" />
+				<Setter Property="mah:TextBoxHelper.ClearTextButton" Value="True" />
+			</Trigger>
+		</Style.Triggers>
+	</Style>
+</ResourceDictionary>

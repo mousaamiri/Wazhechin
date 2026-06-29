@@ -1,0 +1,77 @@
+<ResourceDictionary
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:behaviors="clr-namespace:Wazhechin.Desktop.Behaviors">
+	<!--  xmlns:converter="clr-namespace:FriendStorageAMT.UI.Converter"  -->
+	<!--  xmlns:behaviors="clr-namespace:FriendStorageAMT.UI.Behaviors">  -->
+	<!-- <converter:OriginalValueConverter x:Key="OriginalValueConverter"/> -->
+	<Style TargetType="Control">
+		<Setter Property="FontFamily" Value="Pinar" />
+		<Setter Property="FontSize" Value="16" />
+
+	</Style>
+	<!--<Style TargetType="Control" x:Key="ControlBaseStyle" BasedOn="{StaticResource {x:Type Control}}">-->
+	<Style
+		x:Key="ControlBaseStyle"
+		BasedOn="{StaticResource {x:Type Control}}"
+		TargetType="Control">
+
+		<Setter Property="behaviors:ChangeBehavior.IsActive" Value="True" />
+		<Setter Property="ToolTipService.BetweenShowDelay" Value="0" />
+		<Setter Property="ToolTipService.ShowDuration" Value="8000" />
+		<Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Control.Background}" />
+		<Style.Triggers>
+			<DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=(behaviors:ChangeBehavior.IsChanged)}" Value="True">
+				<Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent4}" />
+				<Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(behaviors:ChangeBehavior.OriginalValue)}" />
+				<Setter Property="ToolTipService.InitialShowDelay" Value="0" />
+			</DataTrigger>
+			<Trigger Property="Validation.HasError" Value="True">
+				<Setter Property="Background" Value="{DynamicResource MahApps.Brushes.ValidationSummary4}" />
+				<Setter Property="ToolTipService.HorizontalOffset" Value="-10" />
+				<Setter Property="ToolTipService.Placement" Value="Left" />
+			</Trigger>
+		</Style.Triggers>
+
+	</Style>
+	<!--  <Style  -->
+	<!--  x:Key="TextBoxBaseStyle"  -->
+	<!--  BasedOn="{StaticResource MahApps.Styles.TextBox}"  -->
+	<!--  TargetType="TextBox">  -->
+	<!-- 	<Setter Property="behaviors:ChangeBehavior.IsActive" Value="True" /> -->
+	<!-- 	<Setter Property="ToolTipService.BetweenShowDelay" Value="0" /> -->
+	<!-- 	<Setter Property="ToolTipService.ShowDuration" Value="8000" /> -->
+	<!--    -->
+	<!-- 	<Style.Triggers> -->
+	<!-- 		<DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=(behaviors:ChangeBehavior.IsChanged)}" Value="True"> -->
+	<!-- 			<Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent4}" /> -->
+	<!-- 			<Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(behaviors:ChangeBehavior.OriginalValue)}" /> -->
+	<!-- 			<Setter Property="ToolTipService.InitialShowDelay" Value="0" /> -->
+	<!-- 		</DataTrigger> -->
+	<!-- 		<Trigger Property="Validation.HasError" Value="True"> -->
+	<!-- 			<Setter Property="Background" Value="{DynamicResource MahApps.Brushes.ValidationSummary4}" /> -->
+	<!-- 			<Setter Property="ToolTipService.HorizontalOffset" Value="-10" /> -->
+	<!-- 			<Setter Property="ToolTipService.Placement" Value="Left" /> -->
+	<!-- 		</Trigger> -->
+	<!-- 	</Style.Triggers> -->
+	<!-- </Style> -->
+	<Style
+		x:Key="TextBlockBaseStyle"
+		BasedOn="{StaticResource {x:Type TextBlock}}"
+		TargetType="TextBlock">
+		<Setter Property="Foreground" Value="White" />
+		<!-- <Setter Property="behaviors:ChangeBehavior.IsActive" Value="True"/> -->
+		<!-- <Style.Triggers> -->
+		<!--  <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=(behaviors:ChangeBehavior.IsChanged)}"  -->
+		<!--  Value="True">  -->
+		<!--         <Setter Property="Background" Value="{StaticResource IsChangedBackgroundBrash}" /> -->
+		<!--  <Setter Property="ToolTip"  -->
+		<!--  Value="{Binding RelativeSource={RelativeSource Self}, Path=(behaviors:ChangeBehavior.OriginalValue)}" />  -->
+		<!--     </DataTrigger> -->
+		<!--     <Trigger Property="Validation.HasError" Value="True"> -->
+		<!--         <Setter Property="Background" Value="{StaticResource HasErrorBackground}"/> -->
+		<!--    -->
+		<!--     </Trigger> -->
+		<!-- </Style.Triggers> -->
+	</Style>
+</ResourceDictionary>

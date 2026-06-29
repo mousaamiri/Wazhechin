@@ -1,0 +1,15 @@
+﻿<ResourceDictionary
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:system="clr-namespace:System;assembly=System.Runtime">
+	<!--  مقادیر سایز به صورت Double  -->
+	<system:Double x:Key="ButtonHeight">40</system:Double>
+	<system:Double x:Key="ButtonWidth">120</system:Double>
+	<system:Double x:Key="TitleFontSize">18</system:Double>
+
+
+	<CornerRadius x:Key="ControlCornerRadiusSize">8</CornerRadius>
+
+	<!--  مقادیر Margin یا Padding  -->
+	<Thickness x:Key="DefaultMargin">10,10,10,10</Thickness>
+</ResourceDictionary>

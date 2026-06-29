@@ -1,0 +1,247 @@
+﻿<mah:MetroWindow
+	x:Class="Wazhechin.Desktop.Views.Account.AuthenticationWindow"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+	Title="AccountWindow"
+	Width="900"
+	Height="700"
+	AllowsTransparency="True"
+	Background="Transparent"
+	FlowDirection="RightToLeft"
+	FontFamily="pinar"
+	IsWindowDraggable="True"
+	MitigateWhiteFlashDuringShow="False"
+	MouseLeftButtonDown="UIElement_OnMouseLeftButtonDown"
+	ShowActivated="False"
+	ShowCloseButton="False"
+	ShowDialogsOverTitleBar="False"
+	ShowFlyoutsOverDialogs="False"
+	ShowIconOnTitleBar="False"
+	ShowInTaskbar="False"
+	ShowMaxRestoreButton="False"
+	ShowMinButton="False"
+	ShowSystemMenu="False"
+	ShowSystemMenuOnRightClick="False"
+	ShowTitleBar="False"
+	UseLayoutRounding="True"
+	WindowStartupLocation="CenterScreen"
+	WindowStyle="None"
+	WindowTransitionsEnabled="True">
+	<mah:MetroWindow.Resources>
+		<Style BasedOn="{StaticResource MahApps.Styles.Label}" TargetType="Label">
+			<Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.SystemControlForegroundChromeBlackHigh}" />
+			<Setter Property="FontWeight" Value="Regular" />
+			<Setter Property="FontSize" Value="18" />
+			<Setter Property="Margin" Value="0,6,0,0" />
+		</Style>
+	</mah:MetroWindow.Resources>
+	<Border
+		BorderBrush="#121212"
+		BorderThickness="2"
+		CornerRadius="18">
+		<Border
+			Background="{DynamicResource DefaultForegroundBrush}"
+			BorderBrush="#1c1c1e"
+			BorderThickness="5"
+			CornerRadius="18">
+			<Grid>
+
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="*" />
+					<ColumnDefinition Width="*" />
+				</Grid.ColumnDefinitions>
+
+				<!--  Form Container  -->
+				<Grid Margin="60" ClipToBounds="True">
+
+					<!--  Both panels are stacked, shown with fade/scale/blur  -->
+					<Grid Background="{DynamicResource MahApps.Brushes.SystemControlBackgroundAltMediumLow}">
+
+						<!--  Login Panel  -->
+						<Grid
+							x:Name="LoginPanel"
+							VerticalAlignment="Center"
+							FocusManager.FocusedElement="{Binding ElementName=LoginUsername}"
+							Opacity="1"
+							RenderTransformOrigin="0.5,0.5"
+							Visibility="Visible">
+							<Grid.RenderTransform>
+								<ScaleTransform x:Name="LoginScale" ScaleX="1" ScaleY="1" />
+							</Grid.RenderTransform>
+							<Grid.Effect>
+								<BlurEffect x:Name="LoginBlur" Radius="0" />
+							</Grid.Effect>
+
+							<StackPanel>
+								<TextBlock
+									Margin="0,0,0,20"
+									FontSize="32"
+									FontWeight="Bold"
+									Foreground="{DynamicResource MahApps.Brushes.SystemControlForegroundChromeBlackHigh}"
+									Text="ورود" />
+								<Grid Margin="0,0,0,15" VerticalAlignment="Center">
+									<Grid.RowDefinitions>
+										<RowDefinition />
+										<RowDefinition />
+										<RowDefinition />
+										<RowDefinition />
+									</Grid.RowDefinitions>
+									<Label Grid.Row="0" Content="نام کاربری" />
+									<TextBox
+										x:Name="LoginUsername"
+										Grid.Row="1"
+										MinHeight="45"
+										mah:TextBoxHelper.Watermark="نام کاربری خود را وارد کنید . . ."
+										Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" />
+
+									<Label Grid.Row="2" Content="رمز عبور" />
+									<PasswordBox
+										x:Name="LoginPasswordBox"
+										Grid.Row="3"
+										MinHeight="45"
+										mah:TextBoxHelper.SelectAllOnFocus="True"
+										mah:TextBoxHelper.UseFloatingWatermark="False"
+										mah:TextBoxHelper.Watermark="رمز عبور خود را وارد کنید . . ." />
+								</Grid>
+								<StackPanel HorizontalAlignment="Stretch">
+									<Button
+										Command="{Binding LoginCommand}"
+										Content="ورود"
+										FontWeight="Bold"
+										Style="{DynamicResource LoginFormButtonStyle}" />
+									<Button
+										HorizontalAlignment="Left"
+										BorderBrush="{x:Null}"
+										Click="SwitchToRegister"
+										Cursor="Hand"
+										Opacity="1">
+										<TextBlock>
+											حساب کاربری ندارید؟<Run Foreground="{DynamicResource MahApps.Brushes.AccentBase}" Text=" ثبت نام" />
+										</TextBlock>
+									</Button>
+								</StackPanel>
+							</StackPanel>
+						</Grid>
+
+						<!--  Register Panel  -->
+						<Grid
+							x:Name="RegisterPanel"
+							VerticalAlignment="Center"
+							FocusManager.FocusedElement="{Binding ElementName=RegisterUsername}"
+							Opacity="0"
+							RenderTransformOrigin="0.5,0.5"
+							Visibility="Collapsed">
+
+							<Grid.RenderTransform>
+								<ScaleTransform x:Name="RegisterScale" ScaleX="1" ScaleY="1" />
+							</Grid.RenderTransform>
+
+							<Grid.Effect>
+								<BlurEffect x:Name="RegisterBlur" Radius="0" />
+							</Grid.Effect>
+
+							<StackPanel>
+								<TextBlock
+									Margin="0,0,0,20"
+									FontSize="32"
+									FontWeight="Bold"
+									Foreground="{DynamicResource MahApps.Brushes.SystemControlForegroundChromeBlackHigh}"
+									Text="ثبت نام" />
+
+								<Grid Margin="0,0,0,15" VerticalAlignment="Center">
+									<Grid.RowDefinitions>
+										<RowDefinition />
+										<RowDefinition />
+										<RowDefinition />
+										<RowDefinition />
+										<RowDefinition />
+										<RowDefinition />
+										<RowDefinition />
+										<RowDefinition />
+									</Grid.RowDefinitions>
+
+									<Label Grid.Row="0" Content="نام کاربری" />
+									<TextBox
+										x:Name="RegisterUsername"
+										Grid.Row="1"
+										MinHeight="45"
+										mah:TextBoxHelper.Watermark="نام کاربری خود را وارد کنید . . ."
+										Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" />
+
+									<Label Grid.Row="2" Content="ایمیل" />
+									<TextBox
+										x:Name="EmailTextBox"
+										Grid.Row="3"
+										Height="45"
+										mah:TextBoxHelper.Watermark="ایمیل خود را وارد کنید"
+										InputScope="EmailSmtpAddress"
+										Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" />
+
+									<Label Grid.Row="4" Content="رمز عبور" />
+									<PasswordBox
+										x:Name="RegisterPasswordBox"
+										Grid.Row="5"
+										MinHeight="45"
+										mah:TextBoxHelper.SelectAllOnFocus="True"
+										mah:TextBoxHelper.UseFloatingWatermark="False"
+										mah:TextBoxHelper.Watermark="رمز عبور خود را وارد کنید . . ." />
+
+									<Label Grid.Row="6" Content="تایید رمز عبور" />
+									<PasswordBox
+										x:Name="RegisterConfirmPasswordBox"
+										Grid.Row="7"
+										MinHeight="45"
+										mah:TextBoxHelper.SelectAllOnFocus="True"
+										mah:TextBoxHelper.UseFloatingWatermark="False"
+										mah:TextBoxHelper.Watermark="رمز عبور را دوباره وارد کنید . . ." />
+								</Grid>
+
+								<StackPanel HorizontalAlignment="Stretch">
+									<Button
+										Command="{Binding RegisterCommand}"
+										Content="ثبت نام"
+										FontWeight="Bold"
+										Style="{StaticResource RegisterFormButtonStyle}" />
+
+									<Button
+										HorizontalAlignment="Left"
+										BorderBrush="{x:Null}"
+										Click="SwitchToLogin"
+										Cursor="Hand"
+										Opacity="1">
+										<TextBlock>
+											آیا اکانت دارید؟<Run Foreground="{DynamicResource MahApps.Brushes.AccentBase}" Text=" ورود به حساب کاربری" />
+										</TextBlock>
+									</Button>
+								</StackPanel>
+							</StackPanel>
+						</Grid>
+
+						<!--  Loading Grid  -->
+						<Grid Visibility="{Binding IsAuthenticating, Converter={StaticResource BooleanToVisibilityConverter}}">
+							<Grid.Background>
+								<SolidColorBrush Opacity="0.77" Color="White" />
+							</Grid.Background>
+							<mah:MetroProgressBar x:Name="RootProgressRing" IsIndeterminate="True" />
+						</Grid>
+
+
+					</Grid>
+				</Grid>
+				<Grid Grid.Column="1">
+					<!--  Background Image  -->
+					<Border BorderThickness="0,0,10,0" CornerRadius="0 12 12 0">
+						<Border.BorderBrush>
+							<LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+								<GradientStop Offset="1" Color="#FF1A0306" />
+								<GradientStop Offset="0.287" Color="#FF1C1C1E" />
+							</LinearGradientBrush>
+						</Border.BorderBrush>
+						<Image Source="/Themes/Img/woman-pajamas-reading-bed.jpg" Stretch="UniformToFill" />
+					</Border>
+				</Grid>
+			</Grid>
+		</Border>
+	</Border>
+</mah:MetroWindow>

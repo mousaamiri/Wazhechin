@@ -1,0 +1,24 @@
+﻿<UserControl
+	x:Class="Wazhechin.Desktop.Views.BookCategory.BookCategoriesList"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:baseview="clr-namespace:Wazhechin.Desktop.Views.BaseView"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:dd="clr-namespace:Wazhechin.Desktop.DesignData"
+	xmlns:hc="https://handyorg.github.io/handycontrol"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	d:Background="White"
+	d:DataContext="{d:DesignInstance Type=dd:BookCategoryDesignData,
+	                                 IsDesignTimeCreatable=True}"
+	d:DesignHeight="800"
+	d:DesignWidth="1200"
+	d:FlowDirection="RightToLeft"
+	mc:Ignorable="d">
+	<baseview:BaseListView>
+		<DataGridTextColumn
+			Width="*"
+			Binding="{Binding Title}"
+			Header="نام دسته‌بندی" />
+
+	</baseview:BaseListView>
+</UserControl>

@@ -1,0 +1,32 @@
+<UserControl
+	x:Class="Wazhechin.Desktop.Views.Author.AuthorList"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:baseview="clr-namespace:Wazhechin.Desktop.Views.BaseView"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:dd="clr-namespace:Wazhechin.Desktop.DesignData"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	d:Background="White"
+	d:DataContext="{d:DesignInstance Type=dd:AuthorDesignData,
+	                                 IsDesignTimeCreatable=True}"
+	d:DesignHeight="800"
+	d:DesignWidth="1200"
+	d:FlowDirection="RightToLeft"
+	mc:Ignorable="d">
+
+	<baseview:BaseListView>
+		<DataGridTextColumn
+			Width="*"
+			Binding="{Binding FullName}"
+			Header="نام نویسنده" />
+
+		<DataGridTemplateColumn Width="2*" Header="کتب">
+			<DataGridTemplateColumn.CellTemplate>
+				<DataTemplate>
+					<TextBlock Text="{Binding Books, Converter={StaticResource BooksListToString}}" TextWrapping="Wrap" />
+				</DataTemplate>
+			</DataGridTemplateColumn.CellTemplate>
+		</DataGridTemplateColumn>
+
+	</baseview:BaseListView>
+</UserControl>

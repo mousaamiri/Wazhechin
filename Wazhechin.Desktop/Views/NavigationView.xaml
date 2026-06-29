@@ -1,0 +1,142 @@
+﻿<UserControl
+	x:Class="Wazhechin.Desktop.Views.NavigationView"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+	xmlns:local="clr-namespace:Wazhechin.Desktop.Views"
+	xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:system="clr-namespace:System;assembly=System.Runtime"
+	x:Name="NavViewRoot"
+	d:DesignHeight="450"
+	d:DesignWidth="800"
+	mc:Ignorable="d">
+
+	<UserControl.Resources>
+		<ResourceDictionary>
+
+			<Style x:Key="IconBorderStyle" TargetType="Border">
+				<Setter Property="Width" Value="{Binding RelativeSource={RelativeSource AncestorType={x:Type mah:HamburgerMenu}}, Path=CompactPaneLength}" />
+				<Setter Property="Height" Value="{Binding RelativeSource={RelativeSource AncestorType={x:Type mah:HamburgerMenu}}, Path=CompactPaneLength}" />
+				<Setter Property="Background" Value="Transparent" />
+				<Setter Property="CornerRadius" Value="2" />
+				<Setter Property="HorizontalAlignment" Value="Center" />
+				<Setter Property="VerticalAlignment" Value="Center" />
+			</Style>
+
+			<Style x:Key="MenuGridStyle" TargetType="Grid">
+				<Style.Triggers>
+					<DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type mah:HamburgerMenu}}, Path=IsPaneOpen}" Value="False">
+						<Setter Property="ToolTip">
+							<Setter.Value>
+								<ToolTip Content="{Binding Name}">
+									<ToolTipService.PlacementTarget>
+										<Binding ElementName="IconBorder" />
+									</ToolTipService.PlacementTarget>
+									<ToolTipService.PlacementRectangle>
+										<Rect
+											Width="20"
+											Height="20"
+											X="30"
+											Y="10" />
+									</ToolTipService.PlacementRectangle>
+								</ToolTip>
+							</Setter.Value>
+						</Setter>
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+
+			<DataTemplate x:Key="MenuItemTemplate" DataType="{x:Type mah:HamburgerMenuIconItem}">
+				<Grid
+					x:Name="MenuItemRoot"
+					Height="48"
+					Style="{StaticResource MenuGridStyle}">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="{Binding RelativeSource={RelativeSource AncestorType={x:Type mah:HamburgerMenu}}, Path=CompactPaneLength}" />
+						<ColumnDefinition />
+					</Grid.ColumnDefinitions>
+
+					<Border x:Name="IconBorder" Style="{StaticResource IconBorderStyle}">
+						<iconPacks:PackIconFontAwesome
+							x:Name="MenuIcon"
+							Width="20"
+							Height="20"
+							HorizontalAlignment="Center"
+							VerticalAlignment="Center"
+							Focusable="False"
+							FontFamily="Pinar"
+							IsTabStop="False"
+							Kind="{Binding Symbol, Converter={StaticResource EnumToFontAwesomeMahAppIconConverter}}" />
+					</Border>
+
+					<TextBlock
+						x:Name="ItemNameTextBlock"
+						Grid.Column="1"
+						VerticalAlignment="Center"
+						FontFamily="Pinar"
+						FontSize="16"
+						Text="{Binding Name}" />
+				</Grid>
+			</DataTemplate>
+		</ResourceDictionary>
+	</UserControl.Resources>
+
+	<Grid>
+		<Border
+			Grid.Column="0"
+			BorderBrush="{DynamicResource MahApps.Brushes.Gray7}"
+			BorderThickness="1">
+
+			<mah:HamburgerMenu
+				x:Name="HamburgerMenuControl"
+				DisplayMode="CompactOverlay"
+				FontFamily="Pinar"
+				HamburgerWidth="48"
+				IsPaneOpen="False"
+				ItemInvoked="HamburgerMenuControl_OnItemInvoked"
+				ItemTemplate="{StaticResource MenuItemTemplate}"
+				ItemsSource="{Binding NavigationViewModel.NavigationItems, Mode=OneWay}"
+				OptionsItemTemplate="{StaticResource MenuItemTemplate}"
+				SelectedIndex="0"
+				SelectedItem="{Binding NavigationViewModel.SelectedNavigationItem, Mode=TwoWay}"
+				ShowSelectionIndicator="True"
+				VerticalScrollBarOnLeftSide="False">
+
+				<mah:HamburgerMenu.OptionsItemsSource>
+					<mah:HamburgerMenuItemCollection>
+						<mah:HamburgerMenuIconItem Icon="{iconPacks:Material Kind=Cog}" Label="تنظیمات" />
+					</mah:HamburgerMenuItemCollection>
+				</mah:HamburgerMenu.OptionsItemsSource>
+
+				<mah:HamburgerMenu.ContentTemplate>
+					<DataTemplate DataType="{x:Type mah:HamburgerMenuIconItem}">
+						<Grid Margin="20,0,10,0">
+							<Grid.RowDefinitions>
+								<RowDefinition Height="Auto" />
+								<RowDefinition Height="*" />
+							</Grid.RowDefinitions>
+							<TextBlock
+								Grid.Row="0"
+								Margin="0,15,0,5"
+								Padding="0"
+								FontSize="{DynamicResource MahApps.Font.Size.Header}"
+								Foreground="{DynamicResource MahApps.Brushes.Button.Flat.Foreground}"
+								Text="{Binding Name}" />
+							<ScrollViewer
+								Grid.Row="1"
+								Focusable="False"
+								HorizontalScrollBarVisibility="Disabled"
+								VerticalScrollBarVisibility="Disabled">
+
+								<ContentControl Content="{Binding ElementName=NavViewRoot, Path=DataContext.CurrentViewModel}" Focusable="False" />
+
+							</ScrollViewer>
+						</Grid>
+					</DataTemplate>
+				</mah:HamburgerMenu.ContentTemplate>
+			</mah:HamburgerMenu>
+		</Border>
+	</Grid>
+</UserControl>

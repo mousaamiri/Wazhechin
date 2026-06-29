@@ -1,0 +1,133 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="appsettings.json" />
+    <None Remove="Themes\icon\administrator_male_240px.png" />
+    <None Remove="Themes\icon\books_240px.png" />
+    <None Remove="Themes\icon\book_240px.png" />
+    <None Remove="Themes\icon\book_shelf_240px.png" />
+    <None Remove="Themes\icon\book_stack_240px.png" />
+    <None Remove="Themes\icon\course_assign_240px.png" />
+    <None Remove="Themes\icon\forgot_password_240px.png" />
+    <None Remove="Themes\icon\grand_master_key_240px.png" />
+    <None Remove="Themes\icon\group_of_companies_240px.png" />
+    <None Remove="Themes\icon\heart_240px.png" />
+    <None Remove="Themes\icon\key_2_240px.png" />
+    <None Remove="Themes\icon\lock_240px.png" />
+    <None Remove="Themes\icon\microsoft_people_240px.png" />
+    <None Remove="Themes\icon\reading_240px.png" />
+    <None Remove="Themes\icon\touch_id_240px.png" />
+    <None Remove="Themes\icon\user_shield_240px.png" />
+    <None Remove="Themes\Img\faded_gallery-hFHN9sFr8G8-unsplash.jpg" />
+    <None Remove="Themes\Img\woman-pajamas-reading-bed.jpg" />
+    <None Remove="Themes\Img\young-woman-lying-near-window-reading-book.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="ControlzEx" Version="7.0.1" />
+    <PackageReference Include="MahApps.Metro" Version="3.0.0-rc0516" />
+    <PackageReference Include="MahApps.Metro.IconPacks" Version="5.1.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0-preview.5.25277.114" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Wazhechin.Infra.DependencyInjection\Wazhechin.Infra.DependencyInjection.csproj" />
+    <ProjectReference Include="..\Wazhechin.Model\Wazhechin.Model.csproj" />
+    <ProjectReference Include="..\Wazhechin.Service\Wazhechin.Service.csproj" />
+    <ProjectReference Include="..\Wazhechin.ViewModel\Wazhechin.ViewModel.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="appsettings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Themes\icon\administrator_male_240px.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icon\books_240px.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icon\book_240px.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icon\book_shelf_240px.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icon\book_stack_240px.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icon\course_assign_240px.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icon\forgot_password_240px.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icon\grand_master_key_240px.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icon\group_of_companies_240px.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icon\heart_240px.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icon\key_2_240px.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icon\lock_240px.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icon\microsoft_people_240px.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icon\reading_240px.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icon\touch_id_240px.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icon\user_shield_240px.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\Img\faded_gallery-hFHN9sFr8G8-unsplash.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\Img\woman-pajamas-reading-bed.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\Img\young-woman-lying-near-window-reading-book.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Views\BaseView\BaseDataGridForDetailView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\BaseView\DashboardDataGrid.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>DashboardDataGrid.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Update="Views\BaseView\DashboardDataGrid.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <XamlRuntime>Wpf</XamlRuntime>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+
+</Project>

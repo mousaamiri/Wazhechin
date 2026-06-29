@@ -1,0 +1,195 @@
+<UserControl
+	x:Class="Wazhechin.Desktop.Views.Member.MemberDetail"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:baseview="clr-namespace:Wazhechin.Desktop.Views.BaseView"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:dd="clr-namespace:Wazhechin.Desktop.DesignData"
+	xmlns:hc="https://handyorg.github.io/handycontrol"
+	xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	d:Background="White"
+	d:DataContext="{d:DesignInstance Type=dd:SingleMemberDesignData,
+	                                 IsDesignTimeCreatable=True}"
+	d:DesignHeight="900"
+	d:DesignWidth="800"
+	mah:DialogParticipation.Register="{Binding}"
+	Background="{DynamicResource MahApps.Brushes.SystemControlBackgroundAltMediumHigh}"
+	mc:Ignorable="d">
+	<Grid Margin="20">
+
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto" />
+			<!--  Title  -->
+			<RowDefinition Height="*" />
+			<!--  Form  -->
+			<RowDefinition Height="Auto" />
+			<!--  Buttons  -->
+		</Grid.RowDefinitions>
+
+		<!--  Title  -->
+		<TextBlock
+			Margin="0,0,0,20"
+			HorizontalAlignment="Center"
+			FontSize="22"
+			FontWeight="Bold"
+			Text="{Binding Wrapper.FullName}" />
+
+		<!--  Form Fields  -->
+		<ScrollViewer
+			Grid.Row="1"
+			HorizontalScrollBarVisibility="Disabled"
+			VerticalScrollBarVisibility="Auto">
+			<Grid>
+				<Grid.RowDefinitions>
+					<RowDefinition Height="Auto" />
+					<RowDefinition Height="Auto" />
+					<RowDefinition Height="Auto" />
+					<RowDefinition Height="Auto" />
+					<RowDefinition Height="Auto" />
+					<RowDefinition Height="Auto" />
+					<RowDefinition Height="Auto" />
+					<RowDefinition Height="Auto" />
+				</Grid.RowDefinitions>
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="140" />
+					<ColumnDefinition Width="*" />
+				</Grid.ColumnDefinitions>
+				<!--  First Name  -->
+				<TextBlock
+					Grid.Row="0"
+					Grid.Column="0"
+					Margin="0,5"
+					VerticalAlignment="Center"
+					Text="نام:" />
+				<TextBox
+					Grid.Row="0"
+					Grid.Column="1"
+					Margin="0,5"
+					Text="{Binding Wrapper.FirstName, UpdateSourceTrigger=PropertyChanged}" />
+
+				<!--  Last Name  -->
+				<TextBlock
+					Grid.Row="1"
+					Grid.Column="0"
+					Margin="0,5"
+					VerticalAlignment="Center"
+					Text="نام خانوادگی:" />
+				<TextBox
+					Grid.Row="1"
+					Grid.Column="1"
+					Margin="0,5"
+					Text="{Binding Wrapper.LastName, UpdateSourceTrigger=PropertyChanged}" />
+
+				<!--  National Code  -->
+				<TextBlock
+					Grid.Row="2"
+					Grid.Column="0"
+					Margin="0,5"
+					VerticalAlignment="Center"
+					Text="کد ملی:" />
+				<TextBox
+					Grid.Row="2"
+					Grid.Column="1"
+					Margin="0,5"
+					Text="{Binding Wrapper.NationalCode, UpdateSourceTrigger=PropertyChanged}" />
+
+				<!--  Mobile  -->
+				<TextBlock
+					Grid.Row="3"
+					Grid.Column="0"
+					Margin="0,5"
+					VerticalAlignment="Center"
+					Text="موبایل:" />
+				<TextBox
+					Grid.Row="3"
+					Grid.Column="1"
+					Margin="0,5"
+					Text="{Binding Wrapper.Mobile, UpdateSourceTrigger=PropertyChanged}" />
+
+				<!--  City  -->
+				<TextBlock
+					Grid.Row="4"
+					Grid.Column="0"
+					Margin="0,5"
+					VerticalAlignment="Center"
+					Text="شهر:" />
+				<TextBox
+					Grid.Row="4"
+					Grid.Column="1"
+					Margin="0,5"
+					Text="{Binding Wrapper.MemberAddress.City, UpdateSourceTrigger=PropertyChanged}" />
+
+				<!--  Address  -->
+				<TextBlock
+					Grid.Row="5"
+					Grid.Column="0"
+					Margin="0,5"
+					VerticalAlignment="Top"
+					Text="آدرس:" />
+				<TextBox
+					Grid.Row="5"
+					Grid.Column="1"
+					Height="80"
+					Margin="0,5"
+					AcceptsReturn="True"
+					Text="{Binding Wrapper.MemberAddress.Address, UpdateSourceTrigger=PropertyChanged}"
+					TextWrapping="Wrap" />
+
+				<!--  Postal Code  -->
+				<TextBlock
+					Grid.Row="6"
+					Grid.Column="0"
+					Margin="0,5"
+					VerticalAlignment="Center"
+					Text="کد پستی:" />
+				<TextBox
+					Grid.Row="6"
+					Grid.Column="1"
+					Margin="0,5"
+					Text="{Binding Wrapper.MemberAddress.PostalCode, UpdateSourceTrigger=PropertyChanged}" />
+
+				<Border
+					Grid.Row="7"
+					Grid.Column="0"
+					Grid.ColumnSpan="2"
+					Margin="0,10,0,10"
+					BorderBrush="{DynamicResource MahApps.Brushes.Gray5}"
+					BorderThickness="2"
+					CornerRadius="10">
+					<StackPanel>
+						<!--  Books  -->
+						<TextBlock
+							Margin="20,10,0,0"
+							VerticalAlignment="Top"
+							FontWeight="Bold"
+							Text="کتاب‌ها:" />
+						<!--  //Pick List for Books  -->
+						<baseview:BaseDataGridForDetailView ItemsSource="{Binding Wrapper.Loans}">
+							<DataGridTextColumn
+								Width="*"
+								Binding="{Binding Book.Title}"
+								Header="عنوان کتاب" />
+							<DataGridTextColumn
+								Width="*"
+								Binding="{Binding LoanDate}"
+								Header="تاریخ امانت" />
+						</baseview:BaseDataGridForDetailView>
+					</StackPanel>
+				</Border>
+
+			</Grid>
+		</ScrollViewer>
+
+		<!--  Buttons  -->
+		<StackPanel
+			Grid.Row="2"
+			Margin="0,20,0,0"
+			HorizontalAlignment="Left"
+			Orientation="Horizontal">
+			<Button Style="{StaticResource CancelFormButtonStyle}" />
+			<Button Style="{StaticResource ResetFormButtonStyle}" />
+			<Button Style="{StaticResource SaveFormButtonStyle}" />
+		</StackPanel>
+	</Grid>
+</UserControl>

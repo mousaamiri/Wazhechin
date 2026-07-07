@@ -46,11 +46,11 @@ public class MainViewModel : Observable, IMainViewModel
 
     public INavigationViewModel NavigationViewModel { get; set; }
 
-    public Task LoadAsync()
+    public async Task LoadAsync()
     {
         NavigationViewModel.Load();
         Initialize();
-        return Task.CompletedTask;
+        await CurrentViewModel.LoadAsync();
     }
 
 }

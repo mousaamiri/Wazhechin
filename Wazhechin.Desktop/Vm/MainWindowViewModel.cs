@@ -4,19 +4,40 @@ using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
+using Wazhechin.Service.Interface;
 using Wazhechin.ViewModel.Interfaces;
 
 namespace Wazhechin.Desktop.Vm;
 
 public partial class MainWindowViewModel : ObservableObject
 {
+    private readonly IDashboardService _dashboardService;
+    private readonly IAuthService _authService;
+
     [ObservableProperty]
     private ObservableCollection<AccentColorMenuData> _accentColors = [];
     [ObservableProperty]
     public bool _isLoading = false;
+    [ObservableProperty]
+    private int _booksCount;
+    [ObservableProperty]
+    private int _membersCount;
+    [ObservableProperty]
+    private int _categoriesCount;
+    [ObservableProperty]
+    private int _authorsCount;
+    [ObservableProperty]
+    private int _usersCount;
+    [ObservableProperty]
+    private int _lentBooksCount;
 
-    public MainWindowViewModel(IMainViewModel mainViewModel)
+    public MainWindowViewModel(
+        IMainViewModel mainViewModel,
+        IDashboardService dashboardService,
+        IAuthService authService)
     {
+        _dashboardService = dashboardService;
+        _authService = authService;
         // create accent color menu items for the demo
         var accents = ThemeManager.Current.Themes
         .GroupBy(x => x.ColorScheme)
@@ -40,6 +61,16 @@ public partial class MainWindowViewModel : ObservableObject
     private bool _quitConfirmationEnabled = true;
 
     public IMainViewModel MainViewModel { get; }
+
+    public async Task LoadEntityStatsAsync()
+    {
+        BooksCount = await _dashboardService.AllBooksCountAsync();
+        MembersCount = await _dashboardService.AllMembersCountAsync();
+        CategoriesCount = await _dashboardService.AllCategoriesCountAsync();
+        AuthorsCount = await _dashboardService.AllAuthorsCountAsync();
+        LentBooksCount = await _dashboardService.AllBooksOnLoanCountAsync();
+        UsersCount = await _authService.UsersCountAsync();
+    }
 
     partial void OnAccentColorsChanging(ObservableCollection<AccentColorMenuData> value)
     {

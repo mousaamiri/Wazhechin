@@ -2,23 +2,23 @@
 using MahApps.Metro.Controls.Dialogs;
 using System.Windows;
 using Wazhechin.Desktop.Vm;
+using Wazhechin.Service.Interface;
 using Wazhechin.ViewModel.Interfaces;
 
 namespace Wazhechin.Desktop.Views
 {
     public partial class MainWindow : MetroWindow
     {
-        private readonly IMainViewModel _mainViewModel;
         private bool _shutdown = false;
         private MainWindowViewModel _viewModel;
 
-        //private FlyoutDemo? flyoutDemo;
-
-        public MainWindow(IMainViewModel mainViewModel)
+        public MainWindow(
+            IMainViewModel mainViewModel,
+            IDashboardService dashboardService,
+            IAuthService authService)
         {
-
             InitializeComponent();
-            _viewModel = new MainWindowViewModel(mainViewModel);
+            _viewModel = new MainWindowViewModel(mainViewModel, dashboardService, authService);
             DataContext = _viewModel;
             Loaded += MainWindow_Loaded;
         }
@@ -27,13 +27,16 @@ namespace Wazhechin.Desktop.Views
         {
             try
             {
-                
                 _viewModel.IsLoading = true;
-                await Task.Run(async () =>
-                {
-                    await Task.Delay(1000);
-                    await _viewModel.MainViewModel.LoadAsync();
-                });
+                // Keep loading on the UI (Dispatcher) thread. The service calls are already
+                // async (EF Core), so they don't block the UI, and any ObservableCollection
+                // bound to the UI (e.g. the dashboard DataGrid) must only be mutated here.
+                // Wrapping this in Task.Run pushed the collection updates onto a background
+                // thread and caused the "CollectionView does not support changes ... from a
+                // different thread" crash.
+                await Task.Delay(1000);
+                await _viewModel.MainViewModel.LoadAsync();
+                await _viewModel.LoadEntityStatsAsync();
             }
             catch (Exception ex)
             {

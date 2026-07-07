@@ -9,11 +9,12 @@ public class DashboardRepository(WazhechinDbContext context) : IDashboardReposit
 {
     public async Task<int> AllBooksCountAsync() => await context.Books.AsNoTracking().CountAsync();
 
+    public async Task<int> AllAuthorsCountAsync() => await context.Authors.AsNoTracking().CountAsync();
+
     public async Task<int> AllCategoriesCountAsync() => await context.BookCategories.AsNoTracking().CountAsync();
 
     public async Task<int> AllBooksOnLoanCountAsync() =>
-        await context.Books
-            .AsNoTracking().CountAsync();
+        await context.Loans.AsNoTracking().CountAsync();
 
     public async Task<int> AllMembersCountAsync() => await context.Members.AsNoTracking().CountAsync();
 

@@ -7,6 +7,7 @@
 	xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
 	xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:controls="clr-namespace:Wazhechin.Desktop.Controls"
 	xmlns:views="clr-namespace:Wazhechin.Desktop.Views"
 	xmlns:vm="clr-namespace:Wazhechin.Desktop.Vm"
 	x:Name="Root"
@@ -169,10 +170,15 @@
 
 	<!--  Background="{DynamicResource MahApps.Brushes.Window.Background}"  -->
 	<Grid>
-		<views:NavigationView DataContext="{Binding MainViewModel}" />
-		<Grid Background="{DynamicResource MahApps.Brushes.Accent4}" Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
-			<mah:ProgressRing x:Name="RootProgressRing" Width="100" />
+	
+		<views:NavigationView
+			DataContext="{Binding MainViewModel}" />
 
+		<Grid
+			Grid.RowSpan="2"
+			Background="{DynamicResource MahApps.Brushes.Accent4}"
+			Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
+			<mah:ProgressRing x:Name="RootProgressRing" Width="100" />
 		</Grid>
 	</Grid>
 </mah:MetroWindow>

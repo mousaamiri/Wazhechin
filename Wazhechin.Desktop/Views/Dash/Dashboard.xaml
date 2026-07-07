@@ -35,9 +35,24 @@
 		
 		</Border>
 		<!--  //Info Cards  -->
-		<Grid Grid.Row="1" Panel.ZIndex="0">
-			<controls:InfoCard />
-		</Grid>
+		<UniformGrid
+			Grid.Row="1"
+			Panel.ZIndex="0"
+			Margin="8,0"
+			Columns="4">
+			<controls:InfoCard
+				Number="{Binding LibraryBooksCount}"
+				Title="تعداد کتاب‌ها" />
+			<controls:InfoCard
+				Number="{Binding LibraryMembersCount}"
+				Title="تعداد اعضا" />
+			<controls:InfoCard
+				Number="{Binding LibraryCategoriesCount}"
+				Title="تعداد دسته‌بندی‌ها" />
+			<controls:InfoCard
+				Number="{Binding LentBooksCount}"
+				Title="کتاب‌های امانتی" />
+		</UniformGrid>
 		<!--  Recent Loans  -->
 		<Grid Grid.Row="2">
 

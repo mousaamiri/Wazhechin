@@ -60,7 +60,6 @@ public class DashboardViewModel : Observable, IDashboardViewModel
 
         var list = await _dashboardService.MembersWithLendingsAsync();
 
-        MembersWithLendings.Clear();
         MembersWithLendings = new ObservableCollection<DashboardDto>(list);
     }
 }

@@ -12,6 +12,9 @@ public class DashboardService(IUnitOfWork unitOfWork) : IDashboardService
     public async Task<int> AllBooksCountAsync() 
         => await _repo.AllBooksCountAsync();
 
+    public async Task<int> AllAuthorsCountAsync()
+        => await _repo.AllAuthorsCountAsync();
+
     public async Task<int> AllCategoriesCountAsync() 
         => await _repo.AllCategoriesCountAsync();
 

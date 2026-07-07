@@ -1,34 +1,31 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Media;
 
 namespace Wazhechin.Desktop.Controls
 {
     public partial class InfoCard : UserControl
     {
-        public static readonly DependencyProperty ImageSourceProperty = DependencyProperty.Register(nameof(ImageSource), typeof(ImageSource), typeof(InfoCard), new PropertyMetadata(null));
-        public static readonly DependencyProperty CardTitleProperty = DependencyProperty.Register(nameof(CardTitle), typeof(string), typeof(InfoCard), new PropertyMetadata(null));
-        public static readonly DependencyProperty CardDescriptionProperty = DependencyProperty.Register(nameof(CardDescription), typeof(string), typeof(InfoCard), new PropertyMetadata(null));
+        public static readonly DependencyProperty NumberProperty =
+            DependencyProperty.Register(nameof(Number), typeof(int), typeof(InfoCard), new PropertyMetadata(0));
+
+        public static readonly DependencyProperty TitleProperty =
+            DependencyProperty.Register(nameof(Title), typeof(string), typeof(InfoCard), new PropertyMetadata(string.Empty));
+
         public InfoCard()
         {
             InitializeComponent();
         }
-        public ImageSource ImageSource
+
+        public int Number
         {
-            get => (ImageSource)GetValue(ImageSourceProperty);
-            set => SetValue(ImageSourceProperty, value);
+            get => (int)GetValue(NumberProperty);
+            set => SetValue(NumberProperty, value);
         }
-        public string CardTitle
+
+        public string Title
         {
-            get => (string)GetValue(CardTitleProperty);
-            set => SetValue(CardTitleProperty, value);
+            get => (string)GetValue(TitleProperty);
+            set => SetValue(TitleProperty, value);
         }
-        public string CardDescription
-        {
-            get => (string)GetValue(CardDescriptionProperty);
-            set => SetValue(CardDescriptionProperty, value);
-        }
-        
     }
 }

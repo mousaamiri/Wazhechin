@@ -402,3 +402,6 @@ structure.txt
 package.json
 package-lock.json
 launchSettings.json
+
+# Local app settings (contains local connection string). Use appsettings.example.json as a template.
+Wazhechin.Desktop/appsettings.json

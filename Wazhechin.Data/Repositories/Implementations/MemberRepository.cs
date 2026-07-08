@@ -9,9 +9,14 @@ namespace Wazhechin.Data.Repositories.Implementations;
 
 public class MemberRepository(WazhechinDbContext context) : BaseRepository<Member>(context), IMemberRepository
 {
-    public new Task<Member?> GetByIdAsync(int entityId, params Expression<Func<Member, object>>[] includes)
+    public async Task<Member?> GetByIdAsync(int entityId, params Expression<Func<Member, object>>[] includes)
     {
-        throw new NotImplementedException();
+        var query = Context.Set<Member>().AsNoTracking();
+        foreach (var include in includes)
+        {
+            query = query.Include(include);
+        }
+        return await query.FirstOrDefaultAsync(e => e.Id == entityId);
     }
 
     public async Task<List<Book>> GetAllBooksAsync(int memberId)

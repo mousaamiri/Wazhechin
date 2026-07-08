@@ -15,8 +15,33 @@
 
 ---
 
+## ⬇️ دانلود و اجرا (نسخه آماده)
+
+آخرین نسخهٔ پایدار برنامه به‌صورت آمادهٔ اجرا منتشر شده است — نیازی به نصب Visual Studio یا build کردن پروژه نیست.
+
+<p align="center">
+  <a href="https://github.com/mousaamiri/Wazhechin/releases/download/v1.0.0/Wazhechin-1.0.0.zip">
+    <img src="https://img.shields.io/badge/⬇️_دانلود_Wazhechin_v1.0.0-(~28MB)-success?style=for-the-badge" />
+  </a>
+  <br/>
+  <sub>یا از <a href="https://github.com/mousaamiri/Wazhechin/releases/latest">صفحهٔ Releases</a> جدیدترین نسخه را دریافت کنید.</sub>
+</p>
+
+**مراحل اجرا:**
+
+1. فایل `Wazhechin-1.0.0.zip` را دانلود و **Extract** کنید.
+2. فایل اجرایی `Wazhechin.Desktop.exe` را اجرا کنید.
+3. در اولین اجرا، برنامه به‌صورت خودکار یک کاربر ادمین پیش‌فرض در دیتابیس می‌سازد.
+
+> **پیش‌نیاز:** [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) و یک نمونهٔ SQL Server (نسخهٔ LocalDB هم کافی است). در صورت نیاز، `ConnectionString` را در فایل `appsettings.json` مطابق [راهنمای نصب](#-راهنمای-نصب-و-اجرا) تنظیم کنید.
+
+---
+
 <!-- 👇 از اینجا به بعد بخش‌های فنی قبلیِ خودت (نصب، معماری، تکنولوژی‌ها) رو بچسبون -->
 <p align="center">
+  <a href="https://github.com/mousaamiri/Wazhechin/releases/latest">
+    <img src="https://img.shields.io/github/v/release/mousaamiri/Wazhechin?style=for-the-badge&color=success&label=Release" />
+  </a>
   <img src="https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet" />
   <img src="https://img.shields.io/badge/WPF-Windows-0078D4?style=for-the-badge&logo=windows" />
   <img src="https://img.shields.io/badge/EF_Core-10.0-68217A?style=for-the-badge" />

@@ -41,6 +41,69 @@
 
 ---
 
+## 📸 نمایی از برنامه
+
+### 🎬 دموی ویدیویی
+
+نمایش کامل امکانات برنامه را در ویدیوی دمو مشاهده کنید:
+
+<p align="center">
+  <a href="docs/videos/demo.mp4">▶️ مشاهده ویدیوی دمو (demo.mp4)</a>
+</p>
+
+### 🖼️ اسکرین‌شات‌ها
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/login.png" width="100%" /><br/>
+      <sub><b>صفحه ورود</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/login-2.png" width="100%" /><br/>
+      <sub><b>احراز هویت</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/dahsboard.png" width="100%" /><br/>
+      <sub><b>داشبورد آماری</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/list.png" width="100%" /><br/>
+      <sub><b>لیست و جستجو</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/details.png" width="100%" /><br/>
+      <sub><b>فرم جزئیات و ویرایش</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/message.png" width="100%" /><br/>
+      <sub><b>پیام‌های تأیید / هشدار / خطا</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/change-theme.png" width="100%" /><br/>
+      <sub><b>تغییر تم (Light / Dark)</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/cahnge-accent.png" width="100%" /><br/>
+      <sub><b>تغییر رنگ Accent</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="docs/images/custome-settings.png" width="50%" /><br/>
+      <sub><b>تنظیمات سفارشی</b></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 🏗️ معماری پروژه
 
 پروژه از معماری **Layered Architecture** با الگوی **MVVM** پیروی می‌کند و به ۸ پروژه مجزا تقسیم شده است:
